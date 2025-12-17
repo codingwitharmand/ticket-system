@@ -31,7 +31,7 @@ public class TicketController {
     }
 
     @PostMapping
-    public ResponseEntity<Ticket> createTicket(@RequestBody Ticket ticket) throws InterruptedException {
+    public ResponseEntity<Ticket> createTicket(@RequestBody Ticket ticket) {
         var createdTicket = ticketService.createTicket(ticket);
         return ResponseEntity.ok(createdTicket);
     }
