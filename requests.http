@@ -3,3 +3,13 @@ GET http://localhost:8080/tickets
 
 ###
 GET http://localhost:8080/tickets/summary
+
+###
+POST http://localhost:8080/tickets
+Content-Type: application/json
+
+{
+  "title": "Scroll issue",
+  "description": "When I scroll on homepage the navbar disappear and create a glitch",
+  "priority": "HIGH"
+}
