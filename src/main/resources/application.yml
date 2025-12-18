@@ -24,3 +24,9 @@ logging:
   level:
     com.cwa.ticket: DEBUG
     org.springframework.cache: TRACE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
