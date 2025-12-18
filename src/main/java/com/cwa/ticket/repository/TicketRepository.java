@@ -30,4 +30,11 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
         JOIN t.agent a
     """)
     List<TicketSummaryDto> findTicketSummaries();
+
+    @Query("""
+    SELECT t.status, COUNT(t)
+            FROM Ticket t
+            GROUP BY t.status
+    """)
+    List<Object[]> countTicketsByStatus();
 }

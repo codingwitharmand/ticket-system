@@ -13,3 +13,6 @@ Content-Type: application/json
   "description": "When I scroll on homepage the navbar disappear and create a glitch",
   "priority": "HIGH"
 }
+
+###
+GET http://localhost:8080/tickets/count-by-status

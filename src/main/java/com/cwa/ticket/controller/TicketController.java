@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
@@ -34,5 +35,10 @@ public class TicketController {
     public ResponseEntity<Ticket> createTicket(@RequestBody Ticket ticket) {
         var createdTicket = ticketService.createTicket(ticket);
         return ResponseEntity.ok(createdTicket);
+    }
+
+    @GetMapping("/count-by-status")
+    public ResponseEntity<Map<String, Long>> getTicketCountByStatus() {
+        return ResponseEntity.ok(ticketService.getTicketCountByStatus());
     }
 }

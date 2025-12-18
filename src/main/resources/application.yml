@@ -1,4 +1,12 @@
 spring:
+  cache:
+    type: redis
+    redis:
+      time-to-live: 15m
+  data:
+    redis:
+      host: localhost
+      port: 6379
   application:
     name: product
   datasource:
@@ -15,3 +23,4 @@ spring:
 logging:
   level:
     com.cwa.ticket: DEBUG
+    org.springframework.cache: TRACE
