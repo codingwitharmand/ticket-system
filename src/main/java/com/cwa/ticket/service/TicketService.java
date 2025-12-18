@@ -4,7 +4,6 @@ import com.cwa.ticket.domain.Ticket;
 import com.cwa.ticket.dto.TicketSummaryDto;
 import com.cwa.ticket.repository.TicketRepository;
 import io.micrometer.core.annotation.Timed;
-import io.micrometer.core.instrument.Counter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
