@@ -23,10 +23,12 @@ public class TicketService {
     private final EmailService emailService;
 
     public List<Ticket> getAllTickets() {
+        log.info("Getting all tickets");
         return ticketRepository.findAllWithUsers();
     }
 
     public List<TicketSummaryDto> getTicketSummaries() {
+        log.info("Getting ticket summaries");
         return ticketRepository.findTicketSummaries();
     }
 
@@ -40,7 +42,7 @@ public class TicketService {
         return savedTicket;
     }
 
-    @Cacheable(value = "ticket", key = "#root.methodName")
+    //@Cacheable(value = "ticket", key = "#root.methodName")
     public Map<String, Long> getTicketCountByStatus() {
         var result = ticketRepository.countTicketsByStatus();
         return result.stream()

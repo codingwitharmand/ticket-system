@@ -24,9 +24,24 @@ logging:
   level:
     com.cwa.ticket: DEBUG
     org.springframework.cache: TRACE
+    org.springframework.web: DEBUG
 
 management:
   endpoints:
     web:
       exposure:
         include: health, info, metrics
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+logging:
+  level:
+    com.cwa.ticket: INFO
+    org.springframework.cache: INFO
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} [%X{correlationId}] : %msg%n"
